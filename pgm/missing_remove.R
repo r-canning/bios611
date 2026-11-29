@@ -48,7 +48,7 @@ hist(ipeds_state$na_pct)
 
 #remove institutions with over 10% missing (N = 82)
 #also ensure the primary degree is bachelors degrees
-ipeds_state<-subset(ipeds_state, na_pct < .10 & PREDDEG == 3)
+ipeds_state<-subset(ipeds_state, na_pct < .10 & PREDDEG == 3 & CONTROL != 3)
 
 #see distribution of total enrollment
 summary(ipeds_state$total)

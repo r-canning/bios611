@@ -22,6 +22,14 @@ data/ipeds_state.RDS: work/rawdata/ipedsData_11-11-2026---1.csv\
  work/rawdata/ipedsData_11-11-2026---2.csv\
  work/rawdata/ipedsData_11-11-2026---3.csv\
  work/rawdata/ipedsData_11-11-2026---4.csv\
+ work/rawdata/ipedsData_11-25-2026---1.csv\
+ work/rawdata/ipedsData_11-25-2026---2.csv\
+ work/rawdata/ipedsData_11-25-2026---3.csv\
+ work/rawdata/ipedsData_11-25-2026---4.csv\
+ work/rawdata/ipedsData_11-26-2026---1.csv\
+ work/rawdata/ipedsData_11-26-2026---2.csv\
+ work/rawdata/ipedsData_11-26-2026---3.csv\
+ work/rawdata/ipedsData_11-26-2026---4.csv\
  work/rawdata/MERGED2024_25_PP.csv\
  work/data/dict_sub.RDS\
  work/pgm/in_out_state_calc.R
@@ -32,3 +40,12 @@ data/ipeds_state_na_rm.RDS work/data/dict_sub2.RDS: data/ipeds_state.RDS\
  work/pgm/missing_remove.R
 	Rscript work/pgm/missing_remove.R
 
+#derive variables
+data/ipeds_fin.RDS: data/ipeds_state_na_rm.RDS\
+ work/pgm/ipeds_derive.R
+	Rscript work/pgm/ipeds_derive.R
+	
+#generate descriptive figures
+work/figures/plot1.png work/figures/box1.png: work/data/ipeds_fin.RDS\
+ work/pgm/descriptive_figs.R
+	Rscript work/pgm/descriptive_figs.R

@@ -6,6 +6,141 @@ editor_options:
   chunk_output_type: console
 ---
 
+Outcome
+out_state_pct_domestic - calculated from RMOUSTTN / (RMOUSTTN + RMINSTTN) * 100
+RMINSTTN - Number of first-time undergraduates - in-state (DRVEF2024)
+RMINSTTP - Percent of first-time undergraduates - in-state (DRVEF2024)
+RMOUSTTN - Number of first-time undergraduates - out-of-state (DRVEF2024)
+RMOUSTTP - Percent of first-time undergraduates - out-of-state (DRVEF2024)
+RMFRGNCN - Number of first-time undergraduates - foreign countries (DRVEF2024)
+RMFRGNCP - Percent of first-time undergraduates - foreign countries (DRVEF2024)
+
+
+Category - AVOID REDUNDANCY
+Institutional characteristics
+- Public/private, undergraduate enrollment, institution size, geographic location
+GRADS - Number of graduate students
+UGDS - Enrollment of undergraduate certificate/degree-seeking students
+REGION - Region (IPEDS)
+    0	U.S. Service Schools
+    1	New England (CT, ME, MA, NH, RI, VT)
+    2	Mid East (DE, DC, MD, NJ, NY, PA)
+    3	Great Lakes (IL, IN, MI, OH, WI)
+    4	Plains (IA, KS, MN, MO, NE, ND, SD)
+    5	Southeast (AL, AR, FL, GA, KY, LA, MS, NC, SC, TN, VA, WV)
+    6	Southwest (AZ, NM, OK, TX)
+    7	Rocky Mountains (CO, ID, MT, UT, WY)
+    8	Far West (AK, CA, HI, NV, OR, WA)
+    9	Outlying Areas (AS, FM, GU, MH, MP, PR, PW, VI)
+CONTROL - Control of institution (IPEDS)
+    1	Public
+    2	Private nonprofit
+    3	Private for-profit
+ENDOWBEGIN - Value of school's endowment at the beginning of the fiscal year
+RELAFFIL - Religous affiliation of the institution
+LOCALE - 	Degree of urbanization (Urban-centric locale)
+    11	City: Large
+    12	City: Midsize
+    13	City: Small
+    21	Suburb: Large
+    22	Suburb: Midsize
+    23	Suburb: Small
+    31	Town: Fringe
+    32	Town: Distant
+    33	Town: Remote
+    41	Rural: Fringe
+    42	Rural: Distant
+    43	Rural: Remote
+INSTSIZE - Institution size category
+    1	Under 1,000
+    2	1,000 - 4,999
+    3	5,000 - 9,999
+    4	10,000 - 19,999
+    5	20,000 and above
+
+
+Admissions/selectivity
+- Acceptance rate, SAT/ACT scores, application volume
+ADM_RATE - Admission rate
+SAT_AVG - Average SAT equivalent score of students admitted
+ACTCM50 - 50th percentile of the ACT cumulative score
+ACTCMMID - Midpoint of the ACT cumulative score
+ADMCON7 - Test score requirements for admission
+    1	Required
+    2	Recommended
+    3	Neither required nor recommended
+    4	Do not know
+    5	Considered but not required
+
+
+Affordability
+- Tuition, fees, average net price, financial aid
+CINSON - Total cost for in-state students living on campus 2024-25 (DRVCOST2024)
+COTSON - Total cost for out-of-state students living on campus 2024-25 (DRVCOST2024)
+CINSOFF - Total cost for in-state students living off campus (not with family)  2024-25 (DRVCOST2024)
+COTSOFF - Total cost for out-of-state students living off campus (not with family)  2024-25 (DRVCOST2024)
+TUITIONFEE_OUT - Out-of-state tuition and fees
+TUITIONFEE_IN - In-state tuition and fees
+BOOKSUPPLY - Cost of attendance: estimated books and supplies
+ROOMBOARD_ON - Cost of attendance: on-campus room and board
+OTHEREXPENSE_ON - Cost of attendance: on-campus other expenses
+ROOMBOARD_OFF - Cost of attendance: off-campus room and board
+OTHEREXPENSE_OFF - Cost of attendance: off-campus other expenses
+OTHEREXPENSE_FAM - Cost of attendance: with-family other expenses
+NPT4_PUB - Average net price for Title IV institutions (public institutions)
+NPT4_PRIV - Average net price for Title IV institutions (private for-profit and nonprofit institutions)
+
+
+
+Student demographics
+- In-state/out-of-state demographics, racial/ethnic composition, age
+DVEF13 - Percent of undergraduate enrollment under 18 (DRVEF2024)
+DVEF14 - Percent of undergraduate enrollment 18-24 (DRVEF2024)
+DVEF15 - Percent of undergraduate enrollment  25-64 (DRVEF2024)
+DVEF16 - Percent of undergraduate enrollment over 65 (DRVEF2024)
+
+Academic characteristics
+- Degree programs, academic offerings, student-faculty ratio
+CREDITS2	- Credit for life experiences (IC2024_RV)
+CREDITS3 - Advanced placement (AP) credits (IC2024_RV)
+PCIP01:PCIP54 - Percentage of degrees awarded in ...
+CIP01BACHL:CIP54BACHL - Bachelor's degree in ...
+      0: Program not offered.
+      1: Program offered (in-person / on-campus).
+      2: Program offered exclusively via distance education (online).
+STUFACR - Undergraduate student to instructional faculty ratio
+SLO5 - ROTC (IC2024_RV)
+SLO6 - Study abroad (IC2024_RV)
+SLO7 - Weekend/evening  college (IC2024_RV)
+SLOA - Undergraduate research (co-curricula) (IC2024_RV)
+degrees_total_all - Grand total (C2025_A  First major  Grand total  Degrees total)
+degrees_bach_all - Grand total (C2025_A  First major  Grand total  Bachelor's degree)
+degrees_total_cip1:degrees_total_cip54-Grand total (C2025_A  First major  Degrees total)
+degrees_bach_cip1:degrees_bach_cip54 -Grand total (C2025_A  First major  Bachelor's degree)
+
+
+
+Student outcomes
+- Graduation rate, retention, earnings, debt
+GRRTTOT - Graduation rate  total cohort (DRVGR2024)
+TRRTTOT - Transfer-out rate  total cohort (DRVGR2024)
+GBA6RTT - Graduation rate - Bachelor degree within 6 years  total (DRVGR2024)
+GBATRRT - Transfer-out rate - Bachelor cohort (DRVGR2024)
+RET_PCP	- Part-time retention rate  2024 (EF2024D)
+RET_PCF - Full-time retention rate  2024 (EF2024D)
+
+Campus characteristics
+- Housing availability, campus setting, urban/rural classification
+ROOMCAP - Housing capacity (COST1_2024)
+ROOM - Institution provide Institutionally-controlled housing (on-campus and/or off-campus) (COST1_2024)
+ASSOC1 - Member of National Collegiate Athletic Association (NCAA) (IC2024)
+ASSOC2 - Member of National Association of Intercollegiate Athletics (NAIA) (IC2024)
+ASSOC3 - Member of National Junior College Athletic  Association (NJCAA) (IC2024)
+ASSOC4 - Member of National Small College Athletic Association (NSCAA) (IC2024)
+ASSOC5 - Member of National Christian College Athletic Association (NCCAA) (IC2024)
+ASSOC6 - Member of other national athletic association not listed above (IC2024)
+
+
 ```{r}
 library(ggplot2)
 library(dplyr)
@@ -30,41 +165,151 @@ ipeds$out_group <- factor(ipeds$out_group, labels = c("0-5%","Low","Medium","Hig
 table(ipeds$out_group, useNA = "always")
 ```
 
-
 ```{r}
-ipeds %>%
-  subset(!is.na(out_group)&!is.na(ADM_RATE)) %>%
-  ggplot(aes(x=out_group, y = ADM_RATE))+
-  geom_boxplot()
+ipeds <- ipeds %>%
+  mutate(
+    out_state_pct_domestic =
+      RMOUSTTN / (RMOUSTTN + RMINSTTN) * 100,
+    tuition_diff = TUITIONFEE_OUT - TUITIONFEE_IN,
+    COST_ON_DIFF = COTSON - CINSON,
+    COST_OFF_DIFF = COTSOFF - CINSOFF,
+    NPT4 = coalesce(NPT4_PUB,NPT4_PRIV),
+    HOUSEpUGDS = ROOMCAP/UGDS,
+    ENDOWpUGDS = ENDOWBEGIN/UGDS,
+    udgs_degrees_prop = degrees_bach_all/degrees_total_all,
+    has_tuition_premium = case_when(
+      is.na(tuition_diff) ~ NA_real_,
+      tuition_diff > 0 ~ 1,
+      TRUE ~ 0
+    ),
+
+    tuition_premium = if_else(
+      is.na(tuition_diff),
+      NA_real_,
+      pmax(tuition_diff, 0)
+    )
+  )
+
+# ipeds <- ipeds %>%
+#   mutate(
+#     PCIP_AGRI = rowSums(pick(PCIP01, PCIP03)),
+#     PCIP_ARCH = PCIP04,
+#     PCIP_ARTS = rowSums(
+#       pick(PCIP05, PCIP16, PCIP23, PCIP38,
+#            PCIP39, PCIP50, PCIP54)),
+#     PCIP_COMM = rowSums(pick(PCIP09, PCIP10)),
+#     PCIP_COMP = PCIP11,
+#     PCIP_EDUC = PCIP13,
+#     PCIP_ENGR = rowSums(pick(PCIP14, PCIP15)),
+#     PCIP_HEALTH = PCIP51,
+#     PCIP_BIOL = rowSums(pick(PCIP26, PCIP41)),
+#     PCIP_PHYS = rowSums(pick(PCIP27, PCIP40)),
+#     PCIP_BUS = PCIP52,
+#     PCIP_SOC = rowSums(pick(PCIP42, PCIP45)),
+#     PCIP_LAW = rowSums(pick(PCIP22, PCIP43, PCIP44)),
+#     PCIP_APPL = rowSums(
+#       pick(PCIP12, PCIP19, PCIP29, PCIP31,
+#            PCIP46, PCIP47, PCIP48, PCIP49)),
+#     PCIP_GENERAL = rowSums(pick(PCIP24, PCIP25, PCIP30))
+#   )
+
+
+ipeds <- ipeds %>%
+  mutate(
+    PCIP_STEM = rowSums(pick(PCIP11, PCIP14, PCIP15, PCIP26, PCIP27, PCIP40, PCIP41)),
+    PCIP_HEALTH = PCIP51,
+    PCIP_BUSINESS = PCIP52,
+    PCIP_EDUC = PCIP13,
+    PCIP_SOCSCI = rowSums(pick(PCIP42, PCIP43, PCIP44, PCIP45)),
+    PCIP_HUMAN = rowSums(pick(PCIP05, PCIP16, PCIP23, PCIP24,PCIP25, PCIP38, PCIP39, PCIP54)),
+    PCIP_ARTS = rowSums(pick(PCIP09, PCIP10, PCIP50)),
+    PCIP_APPLIED = rowSums(
+      pick(PCIP01, PCIP03, PCIP04, PCIP12,
+           PCIP19, PCIP22, PCIP29, PCIP31,
+           PCIP46, PCIP47, PCIP48, PCIP49))
+  )
+
+
 ```
 
-```{r}
-ipeds %>%
-  subset(!is.na(out_group)&!is.na(SATVR75)) %>%
-  ggplot(aes(x=out_group, y = SATVR75))+
-  geom_boxplot()
-```
 
 ```{r}
-ipeds %>%
-  subset(!is.na(out_group)&!is.na(SATMT75)) %>%
-  ggplot(aes(x=out_group, y = SATMT75))+
-  geom_boxplot()
+cip_cols <- grep(
+  "^degrees_total_cip",
+  names(ipeds),
+  value = TRUE
+)
+
+ipeds$num_fields <- rowSums(
+  ipeds[cip_cols] > 0,
+  na.rm = TRUE
+)
 ```
-SAT_AVG
+
+has_tuition_premium
+
 
 ```{r}
-ipeds %>%
-  subset(!is.na(out_group)&!is.na(SAT_AVG)) %>%
-  ggplot(aes(x=out_group, y = SAT_AVG))+
-  geom_boxplot()
+par(mfrow = c(2, 4))
+plot(ipeds$out_state_pct_domestic, ipeds$ADM_RATE, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$SAT_AVG, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$tuition_diff, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$STUFACR, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, log(ipeds$ENDOWpUGDS), col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$HOUSEpUGDS, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$RET_PCF, col = factor(ipeds$CONTROL))
+plot(ipeds$out_state_pct_domestic, ipeds$NPT4, col = factor(ipeds$CONTROL))
+par(mfrow = c(1, 1))
 ```
+
+
+```{r}
+library(corrplot)
+library(Hmisc)
+
+quant <- c("HOUSEpUGDS",
+"ENDOWpUGDS",
+"NPT4",
+"tuition_diff",
+"udgs_degrees_prop",
+"num_fields",
+"RET_PCF",
+"GRRTTOT",
+"DVEF14",
+"ADM_RATE",
+"SAT_AVG")
+
+numeric <- ipeds[,quant]
+cor_matrix <- cor(numeric, method = "pearson", use = "complete.obs")
+p.mat <- rcorr(as.matrix(numeric))$P 
+diag(p.mat) <- 0 
+
+# Round to 2 decimal places for readability
+round(cor_matrix, 2)
+
+corrplot(
+  cor_matrix, p.mat = p.mat, sig.level = 0.05, insig = "blank",
+  diag = FALSE, type = "upper", order = "hclust",
+  tl.col = "black", tl.srt = 45,
+  col = colorRampPalette(c("#b2182b", "white", "#3a86d4"))(200)
+)
+```
+Coefficients near +1 move together; near −1 move oppositely; near 0 are unrelated.Learn Math
+
 
 ```{r}
 ipeds %>%
   subset(!is.na(out_group)&!is.na(PCIP11)&PCIP11<.5) %>%
   ggplot(aes(x=out_group, y = PCIP11))+
   geom_boxplot()
+```
+
+```{r}
+ipeds_pcip<-ipeds %>%
+  select(starts_with("PCIP_")) %>%
+  mutate (all = rowSums(across()))
+
+cor(ipeds_pcip, use = "pairwise.complete.obs")
 ```
 
 
@@ -75,7 +320,9 @@ degreelabs <- dict_sub%>%
 
 degrees <- ipeds %>%
   subset(!is.na(out_group))%>%
-  select(c(UnitID,out_group,INSTNM,CITY,STABBR,ADM_RATE,total,out_state_pct,PCIP01:PCIP54))%>%
+  select(c(UnitID,out_group,INSTNM,CITY,STABBR,ADM_RATE,CONTROL, total,out_state_pct,starts_with("PCIP_"),))%>%
+  mutate(CONTROL=factor(CONTROL,    levels = c(1, 2),
+    labels = c("Public", "Private")))%>%
   pivot_longer(
     cols = starts_with("PCIP"),
     names_to = "Category",
@@ -92,10 +339,150 @@ degrees_sum <- degrees %>%
 degrees_sum <- merge(degrees_sum, degreelabs, by.x = "Category", by.y="VARIABLE NAME",all.x = TRUE)
 ```
 
+```{r}
+ipeds_pcip <- ipeds %>% select(starts_with("PCIP_"))
+cor_matrix <- cor(ipeds_pcip, method = "pearson", use = "complete.obs")
+p.mat <- rcorr(as.matrix(ipeds_pcip))$P 
+diag(p.mat) <- 0 
+
+# Round to 2 decimal places for readability
+round(cor_matrix, 2)
+
+corrplot(
+  cor_matrix, p.mat = p.mat, sig.level = 0.05, insig = "blank",
+  diag = FALSE, type = "upper", order = "hclust",
+  tl.col = "black", tl.srt = 45,
+  col = colorRampPalette(c("#b2182b", "white", "#3a86d4"))(200)
+)
+```
+
+The strongest negative relationships are:
+
+Variable pair Correlation Interpretation
+
+STEM – Education -0.31
+Institutions with larger STEM degree shares tend to have smaller education shares.
+
+STEM – Health -0.30
+Larger STEM shares are associated with smaller health shares.
+
+STEM – Business -0.28
+Larger STEM shares are associated with smaller business shares.
+
+Health – Social Sciences -0.26
+Larger health shares are associated with smaller social science shares.
+
+Business – Arts -0.22
+Larger business shares are associated with smaller arts shares.
+
+```{r}
+degrees %>%
+  group_by(Category, CONTROL) %>%
+  summarise(
+    avg_proportion = mean(Proportion, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  ggplot(aes(x=Category, y=avg_proportion, fill = CONTROL))+
+  geom_col(position="dodge")+
+  coord_flip()
+
+
+  geom_col(position = position_dodge(width = 0.8),width = 0.7)
+```
+
+```{r}
+ggplot(degrees,
+       aes(x = Proportion,
+           y = out_state_pct,
+           color = CONTROL)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = TRUE) +
+  facet_wrap(~ Category) +
+  labs(
+    x = "Proportion of Degrees",
+    y = "Out-of-State Enrollment (%)",
+    color = "Control"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+ggplot(degrees,
+       aes(x = CONTROL,
+           y = out_state_pct,
+           fill = CONTROL)) +
+  geom_boxplot(alpha = 0.7) +
+  labs(
+    x = "Control",
+    y = "Out-of-State Enrollment (%)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+```{r}
+ggplot(degrees,
+       aes(x = Proportion,
+           y = out_state_pct)) +
+  geom_point(alpha = 0.35) +
+  geom_smooth(method = "loess", se = TRUE) +
+  facet_grid(CONTROL ~ Category) +
+  labs(
+    x = "Proportion of Degrees",
+    y = "Out-of-State Enrollment (%)"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+ggplot(degrees,
+       aes(x = Category,
+           y = out_state_pct,
+           color = CONTROL)) +
+  stat_summary(
+    fun = mean,
+    geom = "point",
+    position = position_dodge(0.4),
+    size = 3
+  ) +
+  stat_summary(
+    fun.data = mean_cl_normal,
+    geom = "errorbar",
+    position = position_dodge(0.4),
+    width = 0.2
+  ) +
+  coord_flip() +
+  labs(
+    x = "Degree Category",
+    y = "Mean Out-of-State Enrollment (%)",
+    color = "Control"
+  ) +
+  theme_minimal()
+```
+
+
+```{r}
+ggplot(degrees,
+       aes(x = Proportion,
+           y = out_state_pct,
+           color = CONTROL)) +
+  geom_point(alpha = 0.35) +
+  geom_smooth(method = "loess", se = TRUE) +
+  facet_wrap(~Category, scales = "free_x") +
+  labs(
+    x = "Proportion of Degrees",
+    y = "Out-of-State Enrollment (%)",
+    color = "Control"
+  ) +
+  theme_minimal()
+```
+
 
 ```{r,fig.width=8in}
 ggplot(degrees_sum,
-       aes(y = LABEL,
+       aes(y = Category,
            x = out_group,
            fill = mean_proportion)) +
   geom_tile(color = "white") +
@@ -113,21 +500,48 @@ ggplot(degrees_sum,
   )
 ```
 
+
+```{r}
+fit_interaction <- lm(
+  out_state_pct_domestic ~
+    TUITIONFEE_OUT * CONTROL,
+  data = ipeds
+)
+
+summary(fit_interaction)
+
+```
+
+```{r}
+fit <- lm(
+  out_state_pct ~
+    CONTROL +
+    has_tuition_premium +
+    tuition_premium,
+  data = ipeds
+)
+summary(fit)
+```
+
+```{r}
+fit_public <- lm(
+  out_state_pct ~
+    tuition_premium +
+    ADM_RATE +
+    SAT_AVG +
+    UGDS +
+    ROOMCAP,
+  data = filter(ipeds, CONTROL == 1)
+)
+summary(fit_public)
+```
+
+
 ```{r}
 categorical <- subset(dict_sub,grepl("program.bachelors.", `developer-friendly name`, fixed = TRUE))$`VARIABLE NAME`
 prop <- subset(dict_sub,grepl("PCIP", `VARIABLE NAME`, fixed = TRUE))$`VARIABLE NAME`
-covariates <- c("STUFACR",
-"GRADS",
-"UGDS",
-"UGDS_MEN",
-"UGDS_WOMEN",
-"UG12MN",
-"TUITIONFEE_OUT",
-"TUITIONFEE_IN",
+covariates <- c(quant,
 prop,
-"ADM_RATE",
-"SATVR75",
-"SATMT75",
 categorical
 )
 
@@ -137,26 +551,25 @@ fit <- lm(formula, data = ipeds)
 summary(fit)
 ```
 
-Outcome
-out_state_pct
 
-OK potentially interesting variables
-STUFACR
-GRADS
-UGDS
-UGDS_MEN
-UGDS_WOMEN
-UG12MN
-TUITIONFEE_OUT
-TUITIONFEE_IN
-PCIP01:PCIP54
-ADM_RATE
-SATVR75
-SATMT75
+```{r}
+library(naniar)
 
+ipeds_sub <- subset(ipeds, select = covariates)
 
-categorical <- subset(dict_sub2,grepl("program.bachelors.", `developer-friendly name`, fixed = TRUE))$`VARIABLE NAME`
-CIP01BACHL:CIP54BACHL
-• 0: Program not offered.
-• 1: Program offered (in-person / on-campus).
-• 2: Program offered exclusively via distance education (online).
+mcar_test(ipeds_sub)
+
+ipeds_sub %>%
+  summarise(across(
+    everything(),
+    ~ sd(.x, na.rm = TRUE)
+  ))
+
+sapply(ipeds_sub, class)
+
+colSums(is.na(numeric))
+
+numeric_normal <- scale(numeric)
+head(numeric)
+head(numeric_normal)
+```
