@@ -1,3 +1,6 @@
+
+us_map <- map_data("state")
+
 # Initial map: overall out-of-state enrollment
 initial_map <- us_map %>%
   left_join(state_data, by = "region")

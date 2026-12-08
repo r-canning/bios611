@@ -100,10 +100,6 @@ p4 <- make_plot(
 combined_plot <-p1+p2+p3+p4+plot_layout(nrow=2)
 ggsave("figures/plot1.png",combined_plot , width = 8.8, height = 8.8, units = "in")
 
-look<-subset(ipeds,INSTSIZE=="Under 1,000"&CONTROL=="Public",
-             select=c("UnitID","INSTNM","CITY","STABBR","ADM_RATE","out_state_pct","total","INSTSIZE"))
-
-
 p1<-ipeds %>%
   subset(!is.na(INSTSIZE)&!is.na(out_state_pct_domestic)) %>%
   ggplot(aes(x=INSTSIZE, y = out_state_pct_domestic))+

@@ -43,18 +43,11 @@ Endowment per undergraduate was log-transformed to account for its highly right-
 ```{r}
 #| echo: false
 #| warning: false
-#| results: "asis"
-#| include: false
 library(knitr)
 library(broom)
 library(arsenal)
 library(dplyr)
 library(modelsummary)
-ipeds <- readRDS("data/ipeds_fin.RDS")
-tab<-tableby(~out_state_pct_domestic+CONTROL+ADM_RATE+SAT_AVG, data=ipeds,
-              numeric.stats=c("Nmisspct", "min","medianq1q3", "meanse", "max"),
-             cat.stats = c("Nmisspct","countpct"))
-summary(tab)
 ```
 
 ::: {style="font-size: 1em; line-height: 1;"}
@@ -185,6 +178,8 @@ cluster_profiles_summary <- readRDS("results/cluster_profiles_summary.rds")
 knitr::kable(cluster_profiles_summary)
 ```
 
+![](figures/cluster_box.png)
+
 The differences between clusters 2 and 3 seems to support my original hypothesis about selectivity and institutional resources. My hypothesis about the traditional college experience is a little less clear. The institutions in Cluster 2 are considerably larger, but have much lower housing capacity and out-of-state enrollment. It may be that how residential an institution is matters more than how large it is.
 
 It is also interesting that Clusters 1 and 4 have relatively similar out-of-state enrollment despite some noticeable differences in their institutional characteristics. There doesn't necessarily seem to be one combination of characteristics that describes institutions with similar out-of-state enrollment.
@@ -195,17 +190,16 @@ Given the outcome I am interested in is inherently geographic, I also wanted to 
 
 This map allows from some additional explorations of states that have higher out-of-state enrollment, which institutions within those states have particularly high out-of-state enrollment, and where their students are coming from.
 
-There are a lot of factors to consider in an analysis of this information that could fill an entire second analysis. For example, students in smaller states may have fewer options for attending college within their own state. Or students in New England might be less inconvenienced to attend college out of state but stay within New England compared to students in the West (i.e. the move is less complicated; they still stay close to family). I've included this figure purely for fun and for hypothesizing about the next analysis.
+There are a lot of factors to consider in an analysis of this information that could fill an entire second project. For example, students in smaller states may have fewer options for attending college within their own state. Or students in New England might be less inconvenienced to attend college out of state but stay within New England compared to students in the West (i.e. the move is less complicated; they still stay close to family). I've included this figure purely for fun and for hypothesizing about the next analysis.
 
 ```{r, echo = FALSE}
 my_plot <- readRDS("figures/map_ggplotly.rds")
 my_plot
 ```
 
-
 ## Conclusion
 
-Going into this project, I had two general hypotheses about the types of institutions that might attract more out-of-state students: institutions that are more selective or perceived as more prestigious, and institutions that offer a more traditional on-campus college experience.
+Going into this project, I had two general ideas about the types of institutions that might attract more out-of-state students: institutions that are more selective or perceived as more prestigious, and institutions that offer a more traditional on-campus college experience.
 
 The first hypothesis seems to be fairly well supported by the analysis, although the relationships are complicated and not fully explained by the data I had available. Selectivity contributed quite a bit to the regression models, and the cluster of institutions characterized by high selectivity and substantial resources had considerably higher out-of-state enrollment. However, the regression analysis suggests that the relationships between selectivity and out-of-state enrollment are more apparent in private institutions.
 

@@ -152,6 +152,4 @@ origin_map_data <- origin_totals %>%
     )
   )
 
-us_map <- map_data("state")
-
 
