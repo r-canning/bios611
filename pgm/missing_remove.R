@@ -1,7 +1,7 @@
 library(tidyr)
 library(dplyr)
 
-ipeds_state <- readRDS("work/data/ipeds_state.RDS")
+ipeds_state <- readRDS("data/ipeds_state.RDS")
 dict_sub <- readRDS("~/work/data/dict_sub.RDS")
 
 
@@ -33,7 +33,7 @@ high <- subset(missing_table, percent >= 75)$variable
 
 #update dict_sub
 dict_sub2 <- subset(dict_sub, !(`VARIABLE NAME` %in% high))
-saveRDS(dict_sub2, "work/data/dict_sub2.RDS")
+# saveRDS(dict_sub2, "work/data/dict_sub2.RDS")
 
 
 ipeds_state <- ipeds_state %>% select(-any_of(high)) %>% select(-any_of(state_cols))
@@ -42,13 +42,15 @@ ipeds_state <- ipeds_state %>% select(-any_of(high)) %>% select(-any_of(state_co
 ipeds_state$na_count <- rowSums(is.na(ipeds_state[]))
 ipeds_state$na_pct <- with(ipeds_state, na_count/nrow(ipeds_state))
 
+(subset(ipeds_state, STABBR == "UT", select = c("STABBR","na_pct","INSTNM", "PREDDEG","CONTROL")))
+
 #not bad. 
 summary(ipeds_state$na_pct)
 hist(ipeds_state$na_pct)
 
 #remove institutions with over 10% missing (N = 82)
 #also ensure the primary degree is bachelors degrees
-ipeds_state<-subset(ipeds_state, na_pct < .10 & PREDDEG == 3 & CONTROL != 3)
+ipeds_state<-subset(ipeds_state, na_pct < .10  & CONTROL != 3)
 
 #see distribution of total enrollment
 summary(ipeds_state$total)
@@ -62,4 +64,5 @@ subset(ipeds_state, select = c(UnitID, Institution_Name, CITY, STABBR, PREDDEG,H
 ipeds_state<-subset(ipeds_state, total > 100)
 
 
-saveRDS(ipeds_state, "work/data/ipeds_state_na_rm.RDS")
+
+saveRDS(ipeds_state, "data/ipeds_state_na_rm.RDS")

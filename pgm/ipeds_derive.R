@@ -1,9 +1,10 @@
 library(dplyr)
 
-ipeds <- readRDS("~/work/data/ipeds_state_na_rm.RDS")
+ipeds <- readRDS("data/ipeds_state_na_rm.RDS")
 
 
 ipeds <- ipeds %>%
+  filter(REGION != 0) %>%
   mutate(
     out_state_pct_domestic =
       RMOUSTTN / (RMOUSTTN + RMINSTTN) * 100,
@@ -65,20 +66,33 @@ ipeds <- ipeds %>%
            PCIP19, PCIP22, PCIP29, PCIP31,
            PCIP46, PCIP47, PCIP48, PCIP49)),
     
-    CIP_STEM = as.integer(rowSums(pick(CIP11BACHL, CIP14BACHL, CIP15BACHL,
-                                       CIP26BACHL, CIP27BACHL, CIP40BACHL, CIP41BACHL))>0),
-    CIP_HEALTH = as.integer(CIP51BACHL > 0),
-    CIP_BUSINESS = as.integer(CIP52BACHL > 0),
-    CIP_EDUC = as.integer(CIP13BACHL > 0),
-    CIP_SOCSCI = as.integer(rowSums(pick(CIP42BACHL, CIP43BACHL,CIP44BACHL, CIP45BACHL))>0),
-    CIP_HUMAN = as.integer(rowSums(pick(CIP05BACHL, CIP16BACHL, CIP23BACHL,
+    CIP_STEM = factor(as.integer(rowSums(pick(CIP11BACHL, CIP14BACHL, CIP15BACHL,
+                                       CIP26BACHL, CIP27BACHL, CIP40BACHL, CIP41BACHL))>0), labels = c("No","Yes")),
+    CIP_HEALTH = factor(as.integer(CIP51BACHL > 0), labels = c("No","Yes")),
+    CIP_BUSINESS = factor(as.integer(CIP52BACHL > 0), labels = c("No","Yes")),
+    CIP_EDUC = factor(as.integer(CIP13BACHL > 0), labels = c("No","Yes")),
+    CIP_SOCSCI = factor(as.integer(rowSums(pick(CIP42BACHL, CIP43BACHL,CIP44BACHL, CIP45BACHL))>0), labels = c("No","Yes")),
+    CIP_HUMAN = factor(as.integer(rowSums(pick(CIP05BACHL, CIP16BACHL, CIP23BACHL,
                                         CIP24BACHL, CIP25BACHL, CIP38BACHL,
-                                        CIP39BACHL, CIP54BACHL))>0),
-    CIP_ARTS = as.integer(rowSums(pick(CIP09BACHL, CIP10BACHL, CIP50BACHL))>0),
-    CIP_APPLIED = as.integer(rowSums(pick(CIP01BACHL, CIP03BACHL, CIP04BACHL, CIP12BACHL,
+                                        CIP39BACHL, CIP54BACHL))>0), labels = c("No","Yes")),
+    CIP_ARTS = factor(as.integer(rowSums(pick(CIP09BACHL, CIP10BACHL, CIP50BACHL))>0), labels = c("No","Yes")),
+    CIP_APPLIED = factor(as.integer(rowSums(pick(CIP01BACHL, CIP03BACHL, CIP04BACHL, CIP12BACHL,
                                           CIP19BACHL, CIP22BACHL, CIP29BACHL, CIP31BACHL,
-                                          CIP46BACHL, CIP47BACHL, CIP48BACHL, CIP49BACHL))>0)
+                                          CIP46BACHL, CIP47BACHL, CIP48BACHL, CIP49BACHL))>0, labels = c("No","Yes")))
   )
+ipeds <- ipeds %>%
+  mutate(
+    INSTSIZE = factor(INSTSIZE, labels = c("Under 1,000","1,000 -4,999","5,000 -9,999",
+                                                "10,000 -19,999","20,000 and above")),
+    REGION = factor(REGION, labels = c("New England","Mid-East","Great Lakes","Plains","Southeast","Southwest",
+                                       "Rocky Mountains","Far West")),
+    CONTROL = factor(CONTROL,labels = c("Public","Private")), 
+    SLO6 = factor(SLO6, labels = c("No","Yes")),
+    ASSOC1 = factor(ASSOC1, labels = c("No","Yes")),
+    LOCALE = factor(substr(ipeds$LOCALE,0,1), labels = c("City","Suburb","Town","Rural")),
+    SLOA = factor(SLOA, levels = c(0,1),labels = c("No","Yes")),
+    has_tuition_premium = factor(has_tuition_premium, labels = c("No","Yes")))
+
 
 
 summary(ipeds$out_state_pct_domestic)
@@ -97,4 +111,4 @@ cip_cols <- grep("^degrees_total_cip",names(ipeds),value = TRUE)
 
 ipeds$num_fields <- rowSums(ipeds[cip_cols] > 0,na.rm = TRUE)
 
-saveRDS(ipeds, "work/data/ipeds_fin.RDS")
+saveRDS(ipeds, "data/ipeds_fin.RDS")

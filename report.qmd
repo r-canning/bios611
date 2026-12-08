@@ -1,0 +1,230 @@
+---
+title: "Out-of-State Freshman Enrollment (IPEDS)"
+format: html
+---
+
+## Introduction
+
+::::::: {style="font-size: 1em; line-height: 1;"}
+I have attended two universities in my academic career, both of which are not located in the state I lived in at the time I applied. I grew up in Washington, moved to Utah for my undergrad, and just recently moved to North Carolina for grad school. I've considered my reasons for picking the institutions I did and compared them to anecdotes I'd collected from peers at both schools. I'm interested to see if there are any non-anecdotal patterns that show why certain institutions may have more students from out of state compared to others.
+
+The objective of this project is to explore which institutional characteristics are associated with a higher proportion of out-of-state undergraduate enrollment. I am particularly interested in whether institutional selectivity, financial resources, and characteristics of the on-campus experience are associated with enrollment from outside the state. I use exploratory data analysis, multivariable regression, principal component analysis (PCA), and clustering to examine these relationships from several perspectives.
+
+## Data
+
+To explore this question, I used data from the Integrated Postsecondary Education Data System (IPEDS), which contains institution-level information from colleges and universities about enrollment, admissions, costs, financial aid, academics, and student outcomes. I've selected data from the 2024-2025 school year.
+
+::: {style="font-size: 1em; line-height: 1;"}
+Institution inclusion criteria consisted of:
+
+- Main Campus
+- Currently Operating
+- Carnegie Classification: 4-year university
+:::
+
+::: {style="font-size: 1em; line-height: 1;"}
+Exclusions:
+
+- Distance-only
+- Institutions with \>10% missing data
+- Institutions with \<100 enrollment in 2024.
+
+Resulting in 1464 institutions included for analysis. This cohort creation was to the best of my ability without manually reviewing all possible institutions. Certain criteria for cohort creation are not entirely reliable and as a result, some potentially non related institutions (for example, community colleges) are included. An example of this is restricting to SCORECARD_SECTOR = 4,5,6 (4-year institution) removes certain institutions that I know personally to be a school students attend for 4 years.
+
+The main variable of interest is derived by calculating the percent of out-of-state undergraduates enrolled relative to all domestic undergraduates.
+
+For the regression analysis, institutions with missing values in any of the selected model variables were excluded, resulting in an analytical sample of 900 institutions (61.5% of the original cohort). All four regression models were fitted using the same set of institutions to allow for direct comparison of model results.
+
+Endowment per undergraduate was log-transformed to account for its highly right-skewed distribution. Admission rate, SAT score, and log-transformed endowment were mean-centered for the regression model containing interaction terms.
+:::
+
+## Characteristics
+
+```{r}
+#| echo: false
+#| warning: false
+#| results: "asis"
+#| include: false
+library(knitr)
+library(broom)
+library(arsenal)
+library(dplyr)
+library(modelsummary)
+ipeds <- readRDS("data/ipeds_fin.RDS")
+tab<-tableby(~out_state_pct_domestic+CONTROL+ADM_RATE+SAT_AVG, data=ipeds,
+              numeric.stats=c("Nmisspct", "min","medianq1q3", "meanse", "max"),
+             cat.stats = c("Nmisspct","countpct"))
+summary(tab)
+```
+
+::: {style="font-size: 1em; line-height: 1;"}
+Observing the relationship between categorical variables describing institutions and out of state enrollment shows a difference between public and private institutions. Public institutions have a median out-of-state enrollment around 13% compared to 36% in private institutions. Other characteristics seemingly associating with higher percent out-of-state are study abroad offered, tuition premium and NCAA affiliation. (Figure1)
+
+The difference between institution control seemed notable enough to examine the variables stratified (Figure2). Private institutions have relatively similar medians regardless of NCAA affiliation where as public institutions in the NCAA have higher out of state enrollment. Large private institutions have incredibly high out of state enrollment which seem plausible, but small public institutions have the highest out of state enrollment. This caught my attention and when I investigated further, determined this to be a result of my sub-optimal inclusion criteria. There are 11 institutions in this category that appear to be highly specialized institutions that might not fit in this group, anecdotally.
+
+Private institutions do not have a difference in out of state tuition - in state tuition, so they do not have tuition premium. Stratifying this plot shows that private institutions inflated the "No tuition premium" median and while the difference within public institutions follows the same trend, it is not as extreme.
+:::
+
+![Figure 1: Out-of-State Percentage by Institution Characteristics](figures/box1.png)
+
+![Figure 2: Out-of-state percentage by Institutional Characteristics and Institutional Control](figures/box2.png)
+
+::: {style="font-size: 1em; line-height: 1;"}
+When looking at the continuous variables (Figure 3), both groups follow a similar trend in SAT scores and Admission Rate. That is, the more selective in admission and the higher in SAT, the more out-of-state students enroll, and the trend seems to be much stronger in private institutions.
+
+Private institutions show a positive relationship between endowment and out-of-state enrollment, although there is considerable variation. The public relationship is less apparent.
+
+As previously mentioned, there is no tuition difference between in- and out-of-state tuition, so that is illustrated here. The public institutions have high variation in tuition difference with a slight downward trend (smaller difference -\> higher out-of-state), but the fact their is a "floor" effect on this variable (i.e. values do not go below 0), the trend line is taken with a grain of sand.
+:::
+
+![Figure 3: Out-of-state percentage by Institutional Characteristics](figures/plot1.png)
+
+Stratifying characteristics by control is important in understanding that control may also be representing things not recorded in the data. For example:
+
+- Public universities may have policiies or financial incentives favoring in-state enrollment.
+
+- Private universities may recruit from a larger area
+
+Two potential themes emerged from the initial exploratoration.
+
+**Institutional selectivity and resources:** More selective and well-resourced institutions, or "prestige"/how the institution is viewed by the public, may attract students from out of state. Admission rate, SAT scores, endowment per student, and student-faculty ratio may collectively capture aspects of institutional reputation and academic resources.
+
+**On-campus experience:** Institutions offering a more traditional residential college experience may be more attractive to students willing to relocate. Housing capacity, NCAA affiliation, institutional size, and opportunities such as study abroad may serve as proxies for this experience.
+
+However, many of these characteristics are likely correlated with one another and with institutional control. The relationships observed in the exploratory analysis may therefore change after accounting for other institutional characteristics. Multivariable regression was used to investigate these adjusted associations.
+
+## Regression
+
+### Model 1: Baseline
+
+The baseline model included institutional control, geographic region, location, and institution size. Private institutions had an estimated 29.3-percentage-point higher out-of-state enrollment compared to public institutions after adjusting for these characteristics.
+
+Institutions enrolling at least 10,000 students also had significantly higher out-of-state enrollment compared to institutions enrolling fewer than 1,000 students. Geographic region was strongly associated with out-of-state enrollment, suggesting that geographic factors may contribute to enrollment patterns beyond the characteristics of individual institutions.
+
+The baseline model explained approximately 37.1% of the variation in out-of-state enrollment.
+
+### Model 2: Selectivity
+
+to explore institutional selectivity/"prestige", admission rate and average SAT score were added to asecond model. Both variables were significantly associated with out-of-state enrollment in the expected directions.
+
+- Higher admission rates were associated with lower out-of-state enrollment.
+
+- Higher SAT scores were associated with higher out-of-state enrollment.
+
+The estimated difference between public and private institutions decreased from 29.3 to 18.8 percentage points after accounting for selectivity. This suggests that differences in institutional selectivity may be related to the enrollment differences observed between public and private institutions.
+
+The addition of these two variables increased the R² from 0.371 to 0.502.
+
+### Model 3: Institutional Resources
+
+The third model incorporated additional measures that represent institutional resources and the "on-campus" experience. The estimated difference between public and private institutions decreased further to 13.7 percentage points.
+
+Housing capacity was positively associated with out-of-state enrollment. Endowment per undergraduate was also positively associated with the outcome.
+
+Other characteristics of the on-campus experience did not consistently demonstrate positive associations after adjustment. This is partially expected; I would anticipate housing to be the variable that most closely represents "on-campus" experience.
+
+The addition of institutional resources increased the R² to 0.534.
+
+### Model 4: Select Interaction
+
+Given the differences observed when stratifying the exploratory figures by control, interactions were included in the final model. Interactions were between institutional control and admission rate, SAT score, and endowment. All three interaction terms were statistically significant.
+
+The relationship between admission rate and out-of-state enrollment is much more apparent in private institutions. For public institutions, the relationship is relatively flat after accounting for the other variables.
+
+Interestingly, the adjusted relationship between SAT score and out-of-state enrollment differed in direction between the two groups. This is contrary to the exploratory analysis. An increase in SAT scores is associated with 6.1% higher out-of-state enrollment in private institutions compared to a 2.2 percentage points lower enrollment in public institutions.
+
+This relationship between endowment and institution control was also somewhat different from what was observed in the exploratory analysis. The positive association between endowment and out-of-state enrollment seems to be concentrated in public institutions. There is relatively little change in estimated out-of-state enrollment across endowment values for private institutions.
+
+These findings suggest that selectivity appears to be more positively associated with out-of-state enrollment among private institutions, while financial resources appear to have a stronger positive association among public institutions.
+
+![](figures/regression.png)
+
+Although the final model accounts for a considerable proportion of the variation in out-of-state enrollment (57.3%), substantial variation remains unexplained, suggesting that other institutional, geographic, or student-level characteristics may be important.
+
+Full model output included in appendix.
+
+## Institutional Profile (PCA/Clustering)
+
+Rather than trying to explicitly define what makes an institution "prestigious" or what constitutes a traditional college experience from my own perspective on the variables, I was interested in seeing if these ideas emerged naturally from the data.
+
+Principal component analysis (PCA) to see if these characteristics into a smaller number of more general characteristics. Variables were standardized prior to PCA given the considerable differences in their scales. Institutional control and out-of-state enrollment were excluded from the PCA to see what patterns emerged independently of these variables.
+
+![](figures/loadings.png)
+
+The first two principal components were fairly interpretable, accounted for 55% of explained variance, and somewhat aligned with the hypotheses I developed during the exploratory analysis.
+
+**PC1 - Selectivity/Resources**
+
+The variables contributing most to PC1 were endowment, student-faculty ratio, SAT score, housing capacity, admission rate, and net price. Institutions with higher scores on PC1 tend to be more selective, have larger endowments, higher housing capacity, and fewer students per faculty member.
+
+This is pretty close to what I was attempting to describe with my original "prestige" hypothesis. While prestige itself isn't a variable I can directly measure in this dataset, it is interesting that many of the variables I thought might serve as proxies for it contribute to the same principal component.
+
+**PC2 - Institutional Size/Offerings**
+
+PC2 seems to be more representative of the size of an institution and the opportunities it offers. Enrollment, NCAA affiliation, and additional academic opportunities contribute to this component. Interestingly, housing capacity relative to enrollment contributes negatively to this component, which is counter to the my interpretaion of the regression results. I initially grouped institution size, NCAA affiliation, and housing capacity together as potential indicators of a traditional college experience, but it seems that these characteristics don't necessarily go hand in hand.
+
+![](figures/pca1.png)
+
+Clustering was used to identify groups of institutions with similar combinations of characteristics. K-means clustering was performed using the retained principal component scores. Multiple numbers of clusters were considered, and ultimately a four-cluster solution was selected based on reasonable interpretations.
+
+**Cluster 1 (n = 390).** These institutions are relatively small, with a median undergraduate enrollment of approximately 1,490 students. They have moderate endowments, relatively low student-faculty ratios, and fairly high housing capacity. These seem somewhat representative of what I would consider a smaller residential college. The median out-of-state enrollment is around 30%.
+
+**Cluster 2 (n = 322).** This cluster contains the largest institutions, with higher admission rates, lower net prices, lower endowments per student, and considerably less housing capacity relative to enrollment. This cluster had the lowest median out-of-state enrollment at 14.0%.
+
+**Cluster 3 (n = 161).** This cluster has considerably higher SAT scores, lower admission rates, larger endowments, higher net prices, and lower student-faculty ratios. Theis cluster seems to capture a lot of what I initially tried to describe as "prestigious institutions". These institutions had substantially higher out-of-state enrollment than the other clusters, with a median of 68.9%.
+
+**Cluster 4 (n = 27).** These institutions are relatively small and have lower SAT scores, lower endowments, and lower net prices compared to Cluster 1. Despite these differences, their median out-of-state enrollment was similar at 30.9%. This cluster contains considerably fewer institutions than the other clusters and should therefore be interpreted with caution.
+
+<iframe src="figures/interactive_cluster.html" width="100%" height="600" frameborder="0">
+
+</iframe>
+
+```{r, echo = FALSE}
+#| results: asis
+cluster_profiles_summary <- readRDS("results/cluster_profiles_summary.rds")
+knitr::kable(cluster_profiles_summary)
+```
+
+The differences between clusters 2 and 3 seems to support my original hypothesis about selectivity and institutional resources. My hypothesis about the traditional college experience is a little less clear. The institutions in Cluster 2 are considerably larger, but have much lower housing capacity and out-of-state enrollment. It may be that how residential an institution is matters more than how large it is.
+
+It is also interesting that Clusters 1 and 4 have relatively similar out-of-state enrollment despite some noticeable differences in their institutional characteristics. There doesn't necessarily seem to be one combination of characteristics that describes institutions with similar out-of-state enrollment.
+
+## State Level Overview
+
+Given the outcome I am interested in is inherently geographic, I also wanted to look at how out-of-state enrollment varies across states.
+
+This map allows from some additional explorations of states that have higher out-of-state enrollment, which institutions within those states have particularly high out-of-state enrollment, and where their students are coming from.
+
+There are a lot of factors to consider in an analysis of this information that could fill an entire second analysis. For example, students in smaller states may have fewer options for attending college within their own state. Or students in New England might be less inconvenienced to attend college out of state but stay within New England compared to students in the West (i.e. the move is less complicated; they still stay close to family). I've included this figure purely for fun and for hypothesizing about the next analysis.
+
+```{r, echo = FALSE}
+my_plot <- readRDS("figures/map_ggplotly.rds")
+my_plot
+```
+
+
+## Conclusion
+
+Going into this project, I had two general hypotheses about the types of institutions that might attract more out-of-state students: institutions that are more selective or perceived as more prestigious, and institutions that offer a more traditional on-campus college experience.
+
+The first hypothesis seems to be fairly well supported by the analysis, although the relationships are complicated and not fully explained by the data I had available. Selectivity contributed quite a bit to the regression models, and the cluster of institutions characterized by high selectivity and substantial resources had considerably higher out-of-state enrollment. However, the regression analysis suggests that the relationships between selectivity and out-of-state enrollment are more apparent in private institutions.
+
+My second hypothesis was somewhat less clear. Housing capacity was consistently an interesting variable, but some of the other characteristics I associated with a traditional college experience didn't necessarily follow the trends I expected. In particular, institution size and housing capacity relative to enrollment seem to capture different aspects of an institution.
+
+Reflecting on my own experiences attending universities outside of my home state, I think it is interesting to see some of the characteristics I might have considered when choosing a university emerge in the data. At the same time, the amount of variation that remains unexplained is a good reminder of how many factors probably go into an individual's decision about where to attend college.
+
+## Appendix
+
+```{r, message=FALSE}
+#| label: tbl-models
+#| tbl-cap: "Regression Results Across Specifications"
+#| echo: false
+
+models <- readRDS("results/regression_models.rds")
+
+modelsummary(
+  models,
+  stars = c("*" = 0.05)
+)
+```
+:::::::
