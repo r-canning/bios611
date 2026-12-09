@@ -1,4 +1,9 @@
 
+library(ggplot2)
+library(dplyr)
+library(maps)
+library(plotly)
+
 us_map <- map_data("state")
 
 # Initial map: overall out-of-state enrollment

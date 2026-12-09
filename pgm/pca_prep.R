@@ -1,3 +1,5 @@
+library(dplyr)
+
 ipeds <- readRDS("data/ipeds_fin.RDS")
 ipeds$ENDOWpUGDSlog <- log(ipeds$ENDOWpUGDS)
 ipeds$UGDPSlog <- log(ipeds$UGDS)

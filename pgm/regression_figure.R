@@ -1,3 +1,9 @@
+library(ggeffects)
+library(dplyr)
+library(ggplot2)
+library(scales)
+library(patchwork)
+
 
 models <- readRDS("results/regression_models.rds")
 list2env(models, envir = .GlobalEnv)

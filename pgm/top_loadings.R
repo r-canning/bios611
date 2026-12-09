@@ -1,3 +1,7 @@
+library(factoextra)
+library(ggplot2)
+library(dplyr)
+library(patchwork)
 
 source("pgm/pca_prep.R")
 
