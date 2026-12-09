@@ -1,3 +1,4 @@
+library(dplyr)
 ipeds <- readRDS("data/ipeds_fin.RDS")
 
 ipeds_pcip <- ipeds %>% select(starts_with("PCIP_"))
