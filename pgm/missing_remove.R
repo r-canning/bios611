@@ -2,7 +2,7 @@ library(tidyr)
 library(dplyr)
 
 ipeds_state <- readRDS("data/ipeds_state.RDS")
-dict_sub <- readRDS("~/work/data/dict_sub.RDS")
+dict_sub <- readRDS("data/dict_sub.RDS")
 
 
 state_cols <- colnames(ipeds_state)[27:77]
