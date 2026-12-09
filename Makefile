@@ -6,7 +6,7 @@ SHELL := /bin/bash -l
 
 #data dictionary
 data/dict_sub.RDS: rawdata/CollegeScorecardDataDictionary.xlsx\
- variable.R
+ pgm/variable.R
 	Rscript pgm/variable.R
 
 
