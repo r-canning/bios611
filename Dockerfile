@@ -13,6 +13,7 @@ RUN install2.r --error --skipinstalled \
     ggfortify \
     ggh4x \
     ggplot2 \
+    ggeffects \
     gridExtra \
     htmlwidgets \
     knitr \
