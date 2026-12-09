@@ -4,6 +4,12 @@ SHELL := /bin/bash -l
 
 .PHONY: clean
 
+#data dictionary
+data/dict_sub.RDS: rawdata/CollegeScorecardDataDictionary.xlsx\
+ variable.R
+	Rscript pgm/variable.R
+
+
 #subset 2024 data to available variables
 #calculate in/out of state totals and percentages
 data/ipeds_state.RDS: rawdata/ipedsData_11-11-2026---1.csv\
