@@ -4,6 +4,8 @@ library(dplyr)
 library(maps)
 library(plotly)
 
+source("pgm/map_data.R")
+
 us_map <- map_data("state")
 
 # Initial map: overall out-of-state enrollment

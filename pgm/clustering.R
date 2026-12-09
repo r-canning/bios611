@@ -1,5 +1,8 @@
 library(dplyr)
 library(arsenal)
+library(ggplot2)
+library(patchwork)
+library(plotly)
 
 source("pgm/pca_prep.R")
 
