@@ -1,29 +1,29 @@
 library(readr)
 library(dplyr)
 library(stringr)
-ipeds1 <- read_csv("work/rawdata/ipedsData_11-11-2026---1.csv")
-ipeds2 <- read_csv("work/rawdata/ipedsData_11-11-2026---2.csv")
-ipeds3 <- read_csv("work/rawdata/ipedsData_11-11-2026---3.csv")
-ipeds4 <- read_csv("work/rawdata/ipedsData_11-11-2026---4.csv")
+ipeds1 <- read_csv("rawdata/ipedsData_11-11-2026---1.csv")
+ipeds2 <- read_csv("rawdata/ipedsData_11-11-2026---2.csv")
+ipeds3 <- read_csv("rawdata/ipedsData_11-11-2026---3.csv")
+ipeds4 <- read_csv("rawdata/ipedsData_11-11-2026---4.csv")
 
 ipedsa <- rbind(ipeds1,ipeds2)
 ipedsa <- rbind(ipedsa,ipeds3)
 ipedsa <- rbind(ipedsa,ipeds4)
 
-ipeds1b <- read_csv("work/rawdata/ipedsData_11-25-2026---1.csv")
-ipeds2b <- read_csv("work/rawdata/ipedsData_11-25-2026---2.csv")
-ipeds3b <- read_csv("work/rawdata/ipedsData_11-25-2026---3.csv")
-ipeds4b <- read_csv("work/rawdata/ipedsData_11-25-2026---4.csv")
+ipeds1b <- read_csv("rawdata/ipedsData_11-25-2026---1.csv")
+ipeds2b <- read_csv("rawdata/ipedsData_11-25-2026---2.csv")
+ipeds3b <- read_csv("rawdata/ipedsData_11-25-2026---3.csv")
+ipeds4b <- read_csv("rawdata/ipedsData_11-25-2026---4.csv")
 
 ipedsb <- rbind(ipeds1b,ipeds2b)
 ipedsb <- rbind(ipedsb,ipeds3b)
 ipedsb <- rbind(ipedsb,ipeds4b)
 
 
-ipeds1c <- read_csv("work/rawdata/ipedsData_11-26-2026---1.csv")
-ipeds2c <- read_csv("work/rawdata/ipedsData_11-26-2026---2.csv")
-ipeds3c <- read_csv("work/rawdata/ipedsData_11-26-2026---3.csv")
-ipeds4c <- read_csv("work/rawdata/ipedsData_11-26-2026---4.csv")
+ipeds1c <- read_csv("rawdata/ipedsData_11-26-2026---1.csv")
+ipeds2c <- read_csv("rawdata/ipedsData_11-26-2026---2.csv")
+ipeds3c <- read_csv("rawdata/ipedsData_11-26-2026---3.csv")
+ipeds4c <- read_csv("rawdata/ipedsData_11-26-2026---4.csv")
 
 ipedsc <- rbind(ipeds1c,ipeds2c)
 ipedsc <- rbind(ipedsc,ipeds3c)
@@ -34,8 +34,8 @@ ipeds <- merge(ipeds, subset(ipedsc, select = -c(`Institution Name`)), by.x="Uni
 
 ipeds <- unique(ipeds)
 
-raw <- read_csv("work/rawdata/MERGED2024_25_PP.csv")
-dict_sub <- readRDS("work/data/dict_sub.RDS")
+raw <- read_csv("rawdata/MERGED2024_25_PP.csv")
+dict_sub <- readRDS("data/dict_sub.RDS")
 
 
 
@@ -118,4 +118,4 @@ state_count <- state %>%
 all2 <- merge(all, state_count[,c(1,54:58)], by="UnitID", all.x = TRUE)
 
 
-saveRDS(all2, "work/data/ipeds_state.RDS")
+saveRDS(all2, "data/ipeds_state.RDS")
